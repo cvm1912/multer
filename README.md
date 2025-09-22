@@ -1,32 +1,35 @@
-# PROJECT SETUP
-1.  npm init -y
-2.  npm install typescript ts-node @types/node --save-dev
-3.  npx tsc --init
-4.  update tsconfig.json
-5.  mkdir src
-6.  touch server.js
-7.  npm install express
-8.  npm install --save-dev @types/express
-9.  tsc
-10. npm install --save-dev nodemon
-11. npm start
+# PRISMA SETUP
 
-# tsconfig.json
+# Install Packages
+* npm install @prisma/client
+* npm install --save-dev prisma typescript ts-node @types/node
 
-{
-  "compilerOptions": {
-    "target": "ES2020",
-    "module": "CommonJS",
-    "rootDir": "./src",
-    "outDir": "./dist",
-    "esModuleInterop": true,
-    "strict": true
-  }
+# Initialize Prisma
+* npx prisma init
+
+# Configure PostgreSQL Connection
+DATABASE_URL="postgresql://postgres:root@localhost:5432/multer?schema=public"
+
+# Define Schema
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
+generator client {
+  provider = "prisma-client-js"
+}
 
-# package.json
+# Run Migration
+* npx prisma migrate dev --name init
+* Run Prisma Studio (optional GUI)
+* npx prisma studio
 
-  "scripts": {
-    "start": "nodemon --exec ts-node src/server.ts"
-  },
+# Create Prisma Client File
+* create a prisma file in config 
+
+import { PrismaClient } from "@prisma/client";
+const prisma = new PrismaClient();
+export default prisma;
+
