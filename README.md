@@ -1,35 +1,17 @@
-# PRISMA SETUP
 
-# Install Packages
-* npm install @prisma/client
-* npm install --save-dev prisma typescript ts-node @types/node
+# INSTALL MULTER
+* npm install multer
+* npm install --save-dev @types/multer
 
-# Initialize Prisma
-* npx prisma init
+# STEPS TO IMPLEMENT MULTER MIDDLWARE
+1. Ensure upload directory exists
+2. Multer storage configuration
+3. File filter to allow only specific file types
+4. EXPORT MULTER MIDDLEWARE
 
-# Configure PostgreSQL Connection
-DATABASE_URL="postgresql://postgres:root@localhost:5432/multer?schema=public"
-
-# Define Schema
-
-datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
-}
-
-generator client {
-  provider = "prisma-client-js"
-}
-
-# Run Migration
-* npx prisma migrate dev --name init
-* Run Prisma Studio (optional GUI)
-* npx prisma studio
-
-# Create Prisma Client File
-* create a prisma file in config 
-
-import { PrismaClient } from "@prisma/client";
-const prisma = new PrismaClient();
-export default prisma;
-
+# Controller
+1.  Uses req.files to handle multiple file uploads
+2. Extracts files by correct field names
+3.  Matches Prisma schema fields exactly
+4.  Returns proper file URLs in response
+5.  Handles cases when files are not uploaded (empty strings)
